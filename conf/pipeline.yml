@@ -1,0 +1,41 @@
+project:
+  name: lakehouse-batch-platform
+  environment: local
+
+storage:
+  # Local paths (relative to project root)
+  data_path: ./data
+  raw_path: ./data/raw/nyc_taxi
+  warehouse_path: ./warehouse
+  table_format: delta
+
+source:
+  name: nyc_yellow_taxi
+  trip_data_base_url: https://d37ci6vzurychx.cloudfront.net/trip-data
+  trip_data_file_prefix: yellow_tripdata
+  zone_lookup_url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+  # Start small for local development; add more months after end-to-end run works
+  months:
+    - "2024-01"
+    - "2024-02"
+
+tables:
+  bronze:
+    trips: bronze_yellow_taxi_trips
+    zone_lookup: bronze_taxi_zone_lookup
+  silver:
+    trips: silver_yellow_taxi_trips
+    invalid_trips: silver_yellow_taxi_trips_invalid
+  gold:
+    daily_trip_metrics: gold_daily_trip_metrics
+    payment_type_summary: gold_payment_type_summary
+    pickup_zone_performance: gold_pickup_zone_performance
+    data_quality_summary: gold_data_quality_summary
+
+pipeline:
+  batch_month_column: _batch_month
+  ingest_ts_column: _ingest_ts
+  source_file_column: _source_file
+  pickup_ts_column: tpep_pickup_datetime
+  dropoff_ts_column: tpep_dropoff_datetime
+  partition_column: pickup_date

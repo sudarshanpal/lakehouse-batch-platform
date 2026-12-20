@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local data & warehouse (generated)
+data/
+warehouse/
+
+# Spark / logs
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+.pytest_cache/
+
+# DuckDB local files
+*.duckdb
+*.duckdb.wal

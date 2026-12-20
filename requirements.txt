@@ -1,0 +1,22 @@
+# End-to-end batch lakehouse platform (local)
+# Recommended: Python 3.10+ and Java 17 for PySpark.
+# Note: This venv uses Python 3.12, so PySpark 4.x is used (PySpark 3.5.x supports up to Python 3.11).
+
+# Spark / data processing
+pyspark==4.0.2
+delta-spark==4.0.1  # Delta Lake support (matches PySpark 4.0.x)
+
+# Data formats & dataframe utilities
+pyarrow>=17.0.0
+pandas>=2.2.2
+
+# Configuration, environment, and dataset downloads
+PyYAML>=6.0.2
+python-dotenv>=1.0.1
+requests>=2.32.3
+
+# Local SQL querying / quick validation
+duckdb>=1.1.0
+
+# Testing & quality checks
+pytest>=8.3.0
